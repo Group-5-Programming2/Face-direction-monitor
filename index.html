@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Face Direction Monitor</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+h1 {
+  color: #60a5fa;
+}
+
+video {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  background: #000;
+  transform: scaleX(-1);
+  margin-top: 15px;
+}
+
+.status {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #263449;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 7px;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#start {
+  background: #16a34a;
+  color: white;
+}
+
+#stop {
+  background: #dc2626;
+  color: white;
+}
+
+.counter {
+  font-size: 18px;
+  margin: 15px;
+}
+
+.note {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Face Direction Monitor</h1>
+<p>Keep your face looking toward the camera.</p>
+
+<video id="video" autoplay muted playsinline></video>
+
+<div class="status" id="status">
+Monitoring is stopped
+</div>
+
+<p class="counter">
+Warnings: <span id="count">0</span>
+</p>
+
+<button id="start">Start Monitoring</button>
+<button id="stop">Stop Monitoring</button>
+
+<p class="note" id="message">
+Press Start Monitoring to activate the camera.
+Camera processing happens in your browser.
+</p>
+
+</div>
+
+<script type="module">
+import {
+  FaceLandmarker,
+  FilesetResolver
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+const video = document.getElementById("video");
+const statusBox = document.getElementById("status");
+const countBox = document.getElementById("count");
+const message = document.getElementById("message");
+
+const startButton = document.getElementById("start");
+const stopButton = document.getElementById("stop");
+
+let cameraStream = null;
+let faceLandmarker = null;
+let running = false;
+let animationId = null;
+let warningCount = 0;
+let wasTurned = false;
+
+function showStatus(text, color) {
+  statusBox.textContent = text;
+  statusBox.style.background = color;
+}
+
+async function startMonitoring() {
+  if (running) return;
+
+  try {
+    message.textContent = "Loading face detection...";
+
+    const vision = await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    if (!faceLandmarker) {
+      faceLandmarker = await FaceLandmarker.createFromOptions(
+        vision,
+        {
+          baseOptions: {
+            modelAssetPath:
+              "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+            delegate: "CPU"
+          },
+          runningMode: "VIDEO",
+          numFaces: 1
+        }
+      );
+    }
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    video.srcObject = cameraStream;
+    await video.play();
+
+    running = true;
+    warningCount = 0;
+    wasTurned = false;
+    countBox.textContent = "0";
+
+    message.textContent = "Camera is active. Face the screen.";
+    showStatus("Looking for your face...", "#263449");
+
+    detectFace();
+
+  } catch (error) {
+    showStatus("Could not start monitoring", "#991b1b");
+    message.textContent =
+      "Allow camera access and use a supported browser with internet access.";
+    stopCamera();
+  }
+}
+
+function detectFace() {
+  if (!running) return;
+
+  if (video.readyState >= 2) {
+    const result = faceLandmarker.detectForVideo(
+      video,
+      performance.now()
+    );
+
+    if (result.faceLandmarks.length > 0) {
+      const face = result.faceLandmarks[0];
+
+      const nose = face[1];
+      const leftEye = face[33];
+      const rightEye = face[263];
+
+      const eyeMiddle = (leftEye.x + rightEye.x) / 2;
+      const eyeDistance = Math.abs(rightEye.x - leftEye.x);
+
+      const offset = (nose.x - eyeMiddle) / eyeDistance;
+
+      let direction = "Forward";
+
+      if (offset > 0.18) {
+        direction = "Turned right";
+      } else if (offset < -0.18) {
+        direction = "Turned left";
+      }
+
+      if (direction === "Forward") {
+        showStatus("ALL CLEAR - Facing forward", "#166534");
+        wasTurned = false;
+      } else {
+        showStatus("WARNING - " + direction, "#991b1b");
+
+        if (!wasTurned) {
+          warningCount++;
+          countBox.textContent = warningCount;
+        }
+
+        wasTurned = true;
+      }
+
+    } else {
+      showStatus("No face detected", "#92400e");
+      wasTurned = false;
+    }
+  }
+
+  animationId = requestAnimationFrame(detectFace);
+}
+
+function stopCamera() {
+  running = false;
+
+  if (animationId) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+  }
+
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  video.srcObject = null;
+  showStatus("Monitoring is stopped", "#263449");
+  message.textContent = "Press Start Monitoring to begin again.";
+}
+
+startButton.addEventListener("click", startMonitoring);
+stopButton.addEventListener("click", stopCamera);
+
+</script>
+</body>
+</html>
