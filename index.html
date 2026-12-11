@@ -1,187 +1,224 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sniper Exam Hub</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1120;
-      color: white;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .login-box {
-      background: #172238;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      padding: 30px 24px;
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-    }
-
-    .logo {
-      font-size: 30px;
-      font-weight: bold;
-      color: #60a5fa;
-      letter-spacing: 2px;
-      position: relative;
-    }
-
-    .subtitle {
-      color: #cbd5e1;
-      margin: 10px 0 30px;
-    }
-
-    h2 {
-      margin-bottom: 22px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 14px;
-      margin: 9px 0;
-      border: 1px solid #475569;
-      border-radius: 9px;
-      background: #0f172a;
-      color: white;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 18px;
-      border: none;
-      border-radius: 9px;
-      background: #2563eb;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #1d4ed8;
-    }
-
-    #status {
-      margin-top: 18px;
-      color: #fbbf24;
-      line-height: 1.5;
-    }
-
-    footer {
-      margin-top: 25px;
-      color: #94a3b8;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081326">
+<title>Sniper Exam Hub</title>
+<style>
+:root{--bg:#071225;--panel:#101f38;--panel2:#142743;--line:#29415f;--text:#f3f7ff;--muted:#a8b7ce;--blue:#3b82f6;--cyan:#38bdf8;--gold:#f5c451;--red:#fb7185;--green:#34d399;--shadow:0 18px 45px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#17365c 0,transparent 35%),linear-gradient(145deg,#050d1b,#0a1830 60%,#071225);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;color:white;background:linear-gradient(110deg,#2563eb,#0ea5e9)}button:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#243954;border:1px solid #3a5271}.gold{background:linear-gradient(110deg,#d69b22,#f5d477);color:#1a2230}.danger{background:#9f2941}.quiet{background:transparent;border:1px solid var(--line)}.small{padding:7px 10px;font-size:13px}.wrap{width:min(1100px,94%);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#1d4ed8,#0e7490);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #2563eb55}.brand strong{letter-spacing:1.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.top-actions{display:flex;gap:8px;align-items:center}.hero{padding:42px 0 26px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.05;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:650px;margin:12px auto}.panel{background:linear-gradient(145deg,#122440ee,#0d1b31ee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.narrow{max-width:520px;margin:10px auto 60px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{margin:13px 0}.field label{display:block;color:#c7d5e8;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#08172b;border:1px solid #344c6b;color:white;border-radius:11px;padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38bdf822}.field textarea{min-height:100px;resize:vertical}.muted{color:var(--muted)}.hint{font-size:12px;color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 14px}.section-head h2{margin:0;font-size:23px}.tile{background:#0a1a30;border:1px solid var(--line);border-radius:15px;padding:18px}.tile .symbol{font-size:25px}.tile h3{margin:7px 0 3px}.stat{font-size:28px;font-weight:800}.badge{display:inline-flex;align-items:center;border:1px solid #365575;background:#142d49;color:#bfe8ff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}.badge.goldtag{color:#ffe3a0;border-color:#81672f;background:#342b18}.badge.green{color:#9bf2d1;border-color:#246b57;background:#10392f}.badge.red{color:#ffc0cc;border-color:#773449;background:#421b2b}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button.active{background:linear-gradient(110deg,#1d4ed8,#0e7490)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#142d49;border:1px solid #315577;color:#d8eaff;margin:12px 0}.warning{background:#422b16;border-color:#8a642b;color:#ffe5ae}.success{background:#10392f;border-color:#246b57;color:#aaf3d6}.error{background:#421b2b;border-color:#773449;color:#ffc0cc}.exam-card{display:flex;flex-direction:column;gap:10px}.exam-card p{margin:0;color:var(--muted)}.exam-card .row{margin-top:auto}.question{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0a1a30;margin:14px 0}.question h3{margin:0 0 10px;font-size:16px}.question textarea{width:100%;min-height:120px;background:#071528;border:1px solid #38506d;border-radius:10px;color:white;padding:12px}.timer{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.camera-box{background:#050b14;border:1px solid #38506d;border-radius:14px;overflow:hidden;padding:10px}.camera-box video{width:100%;max-height:240px;object-fit:cover;border-radius:9px;background:#000}.camera-status{font-size:13px;color:var(--muted);margin-top:7px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#bcd0e8;font-size:12px;text-transform:uppercase;letter-spacing:1px}.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed #3b5575;border-radius:14px}.footer{text-align:center;padding:35px 0;color:#8295b0;font-size:12px}.modal-backdrop{position:fixed;inset:0;background:#020817d9;display:grid;place-items:center;padding:18px;z-index:20}.modal{max-width:620px;width:100%;max-height:90vh;overflow:auto;background:#10213a;border:1px solid #426080;border-radius:18px;padding:22px;box-shadow:var(--shadow)}.admin-label{color:var(--gold)}.logo-img{width:min(240px,70%);height:auto;object-fit:contain;display:block;margin:0 auto 15px}.brandmark img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.panel{padding:17px}.hero{padding-top:30px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
-
 <body>
-  <main class="login-box">
-  
-    <h1>EXAM HUB</h1>
-    <p class="subtitle">Your Online Examination Portal</p>
-
-    <h2>Student Login</h2>
-
-    <form id="loginForm">
-      <input
-        type="text"
-        id="registration"
-        placeholder="Registration Number"
-        required
-      >
-
-      <input
-        type="text"
-        id="fullName"
-        placeholder="Full Name"
-        required
-      >
-
-      <select id="examType" required>
-        <option value="">Select Examination Type</option>
-        <option value="CAT">CAT</option>
-        <option value="Main Examination">Main Examination</option>
-      </select>
-
-      <button type="submit">LOGIN</button>
-    </form>
-
-    <p id="status"></p>
-
-    <footer>
-      Sniper Exam Hub © 2026
-    </footer>
-  </main>
-
-  <script>
-    document.getElementById("loginForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const registration =
-          document.getElementById("registration").value.trim();
-
-        const fullName =
-          document.getElementById("fullName").value.trim();
-
-        const examType =
-          document.getElementById("examType").value;
-
-        if (!registration || !fullName || !examType) {
-          document.getElementById("status").textContent =
-            "Please complete all fields.";
-          return;
-        }
-
-        document.getElementById("status").textContent =
-          "Login page ready! Examination registration will be connected next.";
-      });
-  </script>
-  
-<section id="dashboard" style="display:none; padding:25px; color:white; text-align:center;">
-
-  <h1>Welcome to Sniper Exam Hub</h1>
-  <p>Your examination dashboard</p>
-
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; max-width:500px; margin:auto;">
-
-    <button onclick="alert('Available exams will appear here.')">
-      Available Exams
-    </button>
-
-    <button onclick="alert('Your enrolled exams will appear here.')">
-      My Exams
-    </button>
-
-    <button onclick="alert('Your exam history will appear here.')">
-      Exam History
-    </button>
-
-    <button onclick="alert('Your profile will appear here.')">
-      My Profile
-    </button>
-
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">
+    <div class="brandmark" id="brandMark">📘</div>
+    <div><strong>SNIPER EXAM HUB</strong><small>LEARN • EXAMINE • EXCEL</small></div>
   </div>
+  <div class="top-actions">
+    <span id="sessionLabel" class="hint">Welcome</span>
+    <button id="logoutBtn" class="quiet small hidden" type="button">Log out</button>
+  </div>
+</header>
 
+<main>
+<section id="loginView">
+  <div class="hero">
+    <div class="eyebrow">YOUR EXAMINATION SPACE</div>
+    <h1>Prepare. <span>Perform.</span> Excel.</h1>
+    <p>A focused online examination portal for students and exam administrators.</p>
+  </div>
+  <div class="panel narrow">
+    <div class="row between"><h2 style="margin:0">Student sign in</h2><span class="badge">STUDENT</span></div>
+    <p class="muted">Enter your details to open the student portal.</p>
+    <form id="studentLoginForm">
+      <div class="field"><label for="registration">Registration number</label><input id="registration" required maxlength="40" placeholder="e.g. 12345/001"></div>
+      <div class="field"><label for="fullName">Full name</label><input id="fullName" required maxlength="80" placeholder="Enter your full name"></div>
+      <div class="field"><label for="examType">Exam category</label><select id="examType" required><option value="">Select exam category</option><option value="CAT">CAT</option><option value="Main Examination">Main Examination</option></select></div>
+      <button type="submit" style="width:100%">ENTER STUDENT PORTAL</button>
+      <div id="loginStatus" class="hint" role="status" style="margin-top:10px"></div>
+    </form>
+    <div class="notice warning"><strong>Prototype notice:</strong> This demo remembers information only in this browser. It does not verify real student accounts or securely store school records.</div>
+    <div class="row between" style="margin-top:16px"><span class="hint">Are you managing examinations?</span><button id="adminEntry" class="secondary small" type="button">Admin demo</button></div>
+  </div>
 </section>
 
+<section id="studentView" class="hidden">
+  <div class="section-head"><div><span class="badge green">STUDENT PORTAL</span><h2 id="studentWelcome">Welcome</h2><p class="muted" id="studentMeta"></p></div></div>
+  <div class="grid">
+    <div class="tile"><div class="symbol">📝</div><h3>Available exams</h3><p class="muted">Browse exams published by the administrator.</p><button class="small" data-student-tab="available">View exams</button></div>
+    <div class="tile"><div class="symbol">📚</div><h3>My exams</h3><p class="muted">Continue exams you've enrolled in.</p><button class="small secondary" data-student-tab="mine">My exams</button></div>
+    <div class="tile"><div class="symbol">🕘</div><h3>Exam history</h3><p class="muted">Review your submitted attempts.</p><button class="small secondary" data-student-tab="history">View history</button></div>
+    <div class="tile"><div class="symbol">👤</div><h3>My profile</h3><p class="muted">Check your registration details.</p><button class="small secondary" data-student-tab="profile">My profile</button></div>
+  </div>
+  <div class="tabs">
+    <button class="small active" data-student-tab="available">Available exams</button>
+    <button class="small secondary" data-student-tab="mine">My exams</button>
+    <button class="small secondary" data-student-tab="history">History</button>
+    <button class="small secondary" data-student-tab="profile">Profile</button>
+  </div>
+  <div id="studentContent"></div>
+</section>
+
+<section id="adminView" class="hidden">
+  <div class="section-head"><div><span class="badge goldtag">ADMIN DEMO</span><h2>Administrator dashboard</h2><p class="muted">Create, publish and review examination activities on this device.</p></div><button id="backToLogin" class="quiet small">Back to sign in</button></div>
+  <div class="notice warning"><strong>Demo only:</strong> This admin area has no secure password or server-side permissions. Anyone who can open this public page can access it. Do not use it for confidential or real examinations until authentication and a backend are added.</div>
+  <div class="grid3">
+    <div class="tile"><div class="muted">Exams created</div><div class="stat" id="statExams">0</div></div>
+    <div class="tile"><div class="muted">Published exams</div><div class="stat" id="statPublished">0</div></div>
+    <div class="tile"><div class="muted">Submissions on this browser</div><div class="stat" id="statSubmissions">0</div></div>
+  </div>
+  <div class="tabs">
+    <button class="small active" data-admin-tab="create">Create exam</button>
+    <button class="small secondary" data-admin-tab="manage">Manage exams</button>
+    <button class="small secondary" data-admin-tab="submissions">Submissions</button>
+  </div>
+  <div id="adminContent"></div>
+</section>
+
+<section id="examView" class="hidden">
+  <div class="section-head"><div><span class="badge red">EXAM IN PROGRESS</span><h2 id="examTitle">Examination</h2><p id="examDetails" class="muted"></p></div><div class="timer" id="examTimer">00:00</div></div>
+  <div class="notice warning">Keep your camera visible if you choose to enable the experimental direction reminder. It may make mistakes and must not be treated as proof of misconduct.</div>
+  <div class="panel" style="margin-bottom:16px">
+    <div class="row between"><div><strong>Camera direction reminder</strong><div class="hint">Optional in this prototype; video is not uploaded or recorded.</div></div><label class="row hint"><input id="cameraConsent" type="checkbox"> I consent to camera use</label></div>
+    <div id="cameraPanel" class="hidden" style="margin-top:12px">
+      <div class="camera-box"><video id="cameraVideo" autoplay playsinline muted></video><div id="cameraStatus" class="camera-status">Camera is off.</div></div>
+      <div class="row" style="margin-top:9px"><button id="startCamera" class="small" type="button">Start camera</button><button id="stopCamera" class="small secondary" type="button">Stop camera</button></div>
+      <div id="directionWarning" class="notice hidden"></div>
+    </div>
+  </div>
+  <form id="examAnswerForm">
+    <div id="questionArea"></div>
+    <div class="row between"><span class="hint">Check your answers before submitting.</span><button type="submit" class="gold">Submit examination</button></div>
+  </form>
+</section>
+
+<section id="resultView" class="hidden">
+  <div class="panel narrow" style="text-align:center"><div style="font-size:45px">✓</div><h2>Submission recorded</h2><p id="resultMessage" class="muted"></p><button id="resultHome">Return to dashboard</button></div>
+</section>
+</main>
+<footer class="footer">SNIPER EXAM HUB • Prototype edition • Student privacy and fair assessment matter.</footer>
+</div>
+
+<div id="modalHost"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE_KEY = "sniperExamHubDemoV1";
+let db = loadDB(), currentStudent = null, currentExam = null, timerHandle = null, remainingSeconds = 0, cameraStream = null, cameraCheckHandle = null, faceTask = null;
+function loadDB(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{exams:[],enrolments:[],submissions:[]}}catch(e){return {exams:[],enrolments:[],submissions:[]}}}
+function saveDB(){localStorage.setItem(STORE_KEY,JSON.stringify(db))}
+function id(){return "e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(view){["loginView","studentView","adminView","examView","resultView"].forEach(v=>$(v).classList.toggle("hidden",v!==view));$("logoutBtn").classList.toggle("hidden",view==="loginView"||view==="adminView");}
+function setSession(label){$("sessionLabel").textContent=label}
+function fmt(sec){let m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function studentKey(){return currentStudent?.registration.toLowerCase()||""}
+function myEnrolments(){return db.enrolments.filter(x=>x.registration===studentKey())}
+function mySubmissions(){return db.submissions.filter(x=>x.registration===studentKey()).sort((a,b)=>b.submittedAt-a.submittedAt)}
+function examById(eid){return db.exams.find(e=>e.id===eid)}
+function enterStudent(student){currentStudent=student;setSession(student.fullName);$("studentWelcome").textContent="Welcome, "+student.fullName;$("studentMeta").textContent=student.registration+" • "+student.examType;show("studentView");renderStudent("available")}
+$("studentLoginForm").addEventListener("submit",e=>{e.preventDefault();const registration=$("registration").value.trim(),fullName=$("fullName").value.trim(),examType=$("examType").value;if(!registration||!fullName||!examType){$("loginStatus").textContent="Please complete all fields.";return}enterStudent({registration,fullName,examType});$("loginStatus").textContent=""});
+$("adminEntry").addEventListener("click",()=>{setSession("Admin demo");show("adminView");renderAdmin("create")});
+$("logoutBtn").addEventListener("click",()=>{stopCamera();currentStudent=null;currentExam=null;clearInterval(timerHandle);setSession("Welcome");show("loginView")});
+$("backToLogin").addEventListener("click",()=>{show("loginView");setSession("Welcome")});
+document.querySelectorAll("[data-student-tab]").forEach(b=>b.addEventListener("click",()=>renderStudent(b.dataset.studentTab)));
+document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>renderAdmin(b.dataset.adminTab)));
+function activateTabs(selector,attr,active){document.querySelectorAll(selector).forEach(b=>{let yes=b.getAttribute(attr)===active;b.classList.toggle("active",yes);b.classList.toggle("secondary",!yes)})}
+function renderStudent(tab){
+ activateTabs("[data-student-tab]","data-student-tab",tab);let host=$("studentContent");
+ if(tab==="available"){
+  let exams=db.exams.filter(e=>e.published&&e.category===currentStudent.examType);
+  host.innerHTML='<div class="section-head"><h2>Available exams</h2><span class="badge">'+exams.length+' published</span></div>';
+  if(!exams.length){host.innerHTML+='<div class="empty">No published exams for '+safe(currentStudent.examType)+' yet. Check again later.</div>';return}
+  exams.forEach(ex=>{let enrolled=myEnrolments().some(x=>x.examId===ex.id);host.innerHTML+=`<article class="tile exam-card" style="margin:12px 0"><div class="row between"><span class="badge">${safe(ex.category)}</span><span class="hint">${ex.duration} minutes</span></div><h3>${safe(ex.title)}</h3><p>${safe(ex.description||"No description provided.")}</p><p class="hint">${ex.questions.length} written question(s)</p><div class="row"><button class="small" data-enrol="${ex.id}" ${enrolled?"disabled":""}>${enrolled?"Enrolled":"Enrol in exam"}</button>${enrolled?'<span class="badge green">Enrolled</span>':""}</div></article>`});
+  host.querySelectorAll("[data-enrol]").forEach(b=>b.addEventListener("click",()=>{db.enrolments.push({registration:studentKey(),examId:b.dataset.enrol,enrolledAt:Date.now()});saveDB();renderStudent("available")}));
+ } else if(tab==="mine"){
+  let items=myEnrolments();host.innerHTML='<div class="section-head"><h2>My exams</h2></div>';
+  if(!items.length){host.innerHTML+='<div class="empty">You have not enrolled in an exam yet.</div>';return}
+  items.forEach(it=>{let ex=examById(it.examId);if(!ex)return;let submitted=mySubmissions().some(s=>s.examId===ex.id);host.innerHTML+=`<article class="tile exam-card" style="margin:12px 0"><div class="row between"><h3>${safe(ex.title)}</h3><span class="badge">${safe(ex.category)}</span></div><p>${ex.duration} minutes • ${ex.questions.length} questions</p><div class="row"><button class="small" data-start="${ex.id}" ${submitted?"disabled":""}>${submitted?"Already submitted":"Start examination"}</button></div></article>`});
+  host.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>startExam(b.dataset.start)));
+ } else if(tab==="history"){
+  let items=mySubmissions();host.innerHTML='<div class="section-head"><h2>Exam history</h2></div>';
+  if(!items.length){host.innerHTML+='<div class="empty">No submitted exams yet.</div>';return}
+  host.innerHTML+='<div class="table-wrap"><table><thead><tr><th>Exam</th><th>Submitted</th><th>Answers</th><th>Status</th></tr></thead><tbody>'+items.map(s=>`<tr><td>${safe(s.examTitle)}</td><td>${new Date(s.submittedAt).toLocaleString()}</td><td>${s.answers.filter(a=>a.trim()).length}/${s.answers.length}</td><td><span class="badge green">Submitted</span></td></tr>`).join("")+'</tbody></table></div>';
+ } else {
+  host.innerHTML=`<div class="section-head"><h2>My profile</h2></div><div class="tile"><p><span class="muted">Full name</span><br><strong>${safe(currentStudent.fullName)}</strong></p><p><span class="muted">Registration number</span><br><strong>${safe(currentStudent.registration)}</strong></p><p><span class="muted">Exam category</span><br><strong>${safe(currentStudent.examType)}</strong></p><p class="hint">This is a demo profile stored only for this browser session.</p></div>`;
+ }
+}
+function renderAdmin(tab){
+ activateTabs("[data-admin-tab]","data-admin-tab",tab);
+ $("statExams").textContent=db.exams.length;$("statPublished").textContent=db.exams.filter(e=>e.published).length;$("statSubmissions").textContent=db.submissions.length;
+ let host=$("adminContent");
+ if(tab==="create"){
+ host.innerHTML=`<div class="panel"><h2 style="margin-top:0">Create an examination</h2><form id="createExamForm">
+ <div class="field"><label>Exam title</label><input id="newTitle" required maxlength="100" placeholder="e.g. Form 4 Biology CAT 1"></div>
+ <div class="grid"><div class="field"><label>Exam category</label><select id="newCategory"><option>CAT</option><option>Main Examination</option></select></div><div class="field"><label>Duration (minutes)</label><input id="newDuration" type="number" min="1" max="300" value="60" required></div></div>
+ <div class="field"><label>Instructions / description</label><textarea id="newDescription" placeholder="Enter instructions for students"></textarea></div>
+ <div class="section-head"><h2>Written questions</h2><button type="button" class="secondary small" id="addQuestion">+ Add question</button></div>
+ <div id="newQuestions"></div><div class="row"><button type="submit">Save as draft</button><span class="hint">You can publish it from Manage exams.</span></div>
+ </form></div>`;
+ let count=0;const addQ=(value="")=>{count++;let n=count,el=document.createElement("div");el.className="question";el.innerHTML=`<div class="row between"><strong>Question ${n}</strong><button type="button" class="quiet small" data-remove-q>Remove</button></div><div class="field"><label>Question text</label><textarea required placeholder="Type the question here">${safe(value)}</textarea></div>`;el.querySelector("[data-remove-q]").addEventListener("click",()=>el.remove());$("newQuestions").appendChild(el)};
+ addQ();$("addQuestion").addEventListener("click",()=>addQ());
+ $("createExamForm").addEventListener("submit",e=>{e.preventDefault();let questions=[...$("newQuestions").querySelectorAll("textarea")].map(t=>t.value.trim()).filter(Boolean);if(!questions.length){alert("Add at least one question.");return}let exam={id:id(),title:$("newTitle").value.trim(),category:$("newCategory").value,duration:Math.max(1,Math.min(300,Number($("newDuration").value)||60)),description:$("newDescription").value.trim(),questions,published:false,createdAt:Date.now()};db.exams.push(exam);saveDB();renderAdmin("manage")});
+ }else if(tab==="manage"){
+ host.innerHTML='<div class="section-head"><h2>Manage examinations</h2></div>';
+ if(!db.exams.length){host.innerHTML+='<div class="empty">No exams created yet. Use Create exam to add one.</div>';return}
+ db.exams.forEach(ex=>{host.innerHTML+=`<article class="tile" style="margin:12px 0"><div class="row between"><div><h3 style="margin:0">${safe(ex.title)}</h3><p class="hint">${safe(ex.category)} • ${ex.duration} min • ${ex.questions.length} questions</p></div><span class="badge ${ex.published?"green":"goldtag"}">${ex.published?"Published":"Draft"}</span></div><p class="muted">${safe(ex.description)}</p><div class="row"><button class="small" data-toggle="${ex.id}">${ex.published?"Unpublish":"Publish"}</button><button class="small secondary" data-preview="${ex.id}">Preview</button><button class="small danger" data-delete="${ex.id}">Delete</button></div></article>`});
+ host.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>{let ex=examById(b.dataset.toggle);ex.published=!ex.published;saveDB();renderAdmin("manage")}));
+ host.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Delete this exam and its local demo enrolments/submissions?")){let eid=b.dataset.delete;db.exams=db.exams.filter(e=>e.id!==eid);db.enrolments=db.enrolments.filter(x=>x.examId!==eid);db.submissions=db.submissions.filter(x=>x.examId!==eid);saveDB();renderAdmin("manage")}}));
+ host.querySelectorAll("[data-preview]").forEach(b=>b.addEventListener("click",()=>{let ex=examById(b.dataset.preview);alert(ex.title+"\\n\\n"+ex.questions.map((q,i)=>(i+1)+". "+q).join("\\n\\n"))}));
+ }else{
+ host.innerHTML='<div class="section-head"><h2>Student submissions</h2></div>';
+ if(!db.submissions.length){host.innerHTML+='<div class="empty">No submissions have been made on this browser.</div>';return}
+ host.innerHTML+='<div class="table-wrap"><table><thead><tr><th>Student</th><th>Registration</th><th>Exam</th><th>Submitted</th><th>Answers</th></tr></thead><tbody>'+db.submissions.map(s=>`<tr><td>${safe(s.fullName)}</td><td>${safe(s.registration)}</td><td>${safe(s.examTitle)}</td><td>${new Date(s.submittedAt).toLocaleString()}</td><td><button class="small secondary" data-view-sub="${s.id}">View answers</button></td></tr>`).join("")+'</tbody></table></div>';
+ host.querySelectorAll("[data-view-sub]").forEach(b=>b.addEventListener("click",()=>{let s=db.submissions.find(x=>x.id===b.dataset.viewSub);let ex=examById(s.examId);let q=ex?.questions||[];let content=q.map((question,i)=>`<h3>Q${i+1}. ${safe(question)}</h3><p>${safe(s.answers[i]||"(No answer)")}</p>`).join("");$("modalHost").innerHTML=`<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="row between"><h2>Submitted answers</h2><button class="quiet small" id="closeModal">Close</button></div><p class="muted">${safe(s.fullName)} • ${safe(s.registration)} • ${safe(s.examTitle)}</p>${content}</div></div>`;$("closeModal").addEventListener("click",()=>$("modalHost").innerHTML="")}));
+ }
+}
+function startExam(eid){
+ let ex=examById(eid);if(!ex)return;currentExam=ex;stopCamera();$("examTitle").textContent=ex.title;$("examDetails").textContent=ex.category+" • "+ex.duration+" minutes • "+ex.questions.length+" written questions";$("questionArea").innerHTML=ex.questions.map((q,i)=>`<div class="question"><h3>Question ${i+1}</h3><p>${safe(q)}</p><textarea aria-label="Answer to question ${i+1}" data-answer="${i}" placeholder="Write your answer here..."></textarea></div>`).join("");$("cameraConsent").checked=false;$("cameraPanel").classList.add("hidden");$("directionWarning").classList.add("hidden");show("examView");remainingSeconds=ex.duration*60;updateTimer();clearInterval(timerHandle);timerHandle=setInterval(()=>{remainingSeconds--;updateTimer();if(remainingSeconds<=0){clearInterval(timerHandle);submitExam(true)}},1000)
+}
+function updateTimer(){$("examTimer").textContent=fmt(Math.max(0,remainingSeconds));if(remainingSeconds<=60)$("examTimer").style.color="var(--red)"}
+$("cameraConsent").addEventListener("change",e=>{$("cameraPanel").classList.toggle("hidden",!e.target.checked);if(!e.target.checked)stopCamera()});
+async function startCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){$("cameraStatus").textContent="Camera access is not available in this browser.";return}
+ try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("cameraVideo").srcObject=cameraStream;$("cameraStatus").textContent="Camera is on. Direction reminder is experimental; video stays on this device.";startDirectionChecks()}
+ catch(err){$("cameraStatus").textContent="Camera could not start. You can continue the exam without it."}
+}
+function stopCamera(){if(cameraCheckHandle)clearInterval(cameraCheckHandle);cameraCheckHandle=null;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}if($("cameraVideo"))$("cameraVideo").srcObject=null;if($("cameraStatus"))$("cameraStatus").textContent="Camera is off."}
+$("startCamera").addEventListener("click",startCamera);$("stopCamera").addEventListener("click",stopCamera);
+async function startDirectionChecks(){
+ $("cameraStatus").textContent="Camera active. Loading optional face-direction model…";
+ try{
+  const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
+  const files=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  faceTask=await vision.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",delegate:"GPU"},runningMode:"VIDEO",numFaces:1});
+  $("cameraStatus").textContent="Experimental face-direction reminder active. It can be inaccurate.";
+  let lastVideoTime=-1;
+  cameraCheckHandle=setInterval(()=>{
+   const v=$("cameraVideo");if(!faceTask||!v||v.readyState<2||v.currentTime===lastVideoTime)return;lastVideoTime=v.currentTime;
+   try{let res=faceTask.detectForVideo(v,performance.now());let warn=$("directionWarning");if(!res.faceLandmarks?.length){warn.textContent="No face detected. Please check camera position if you are comfortable doing so.";warn.classList.remove("hidden");warn.classList.add("warning");return}
+    const lm=res.faceLandmarks[0],nose=lm[1],left=lm[33],right=lm[263];let mid=(left.x+right.x)/2,span=Math.abs(right.x-left.x)||.001,ratio=(nose.x-mid)/span;
+    if(Math.abs(ratio)>.18){warn.textContent="Reminder: your face appears turned away from the screen. Please look back at your work. This is only a reminder, not a misconduct finding.";warn.classList.remove("hidden");warn.classList.add("warning")}
+    else{warn.textContent="Face appears generally forward. Keep working.";warn.classList.remove("hidden");warn.classList.remove("warning");warn.classList.add("success")}
+   }catch(e){}
+  },900);
+ }catch(err){$("cameraStatus").textContent="Camera is on, but the face-direction model could not load. You may continue without it."}
+}
+function submitExam(auto=false){
+ if(!currentExam)return;clearInterval(timerHandle);stopCamera();let answers=[...$("questionArea").querySelectorAll("[data-answer]")].map(t=>t.value.trim());let sub={id:id(),examId:currentExam.id,examTitle:currentExam.title,registration:studentKey(),fullName:currentStudent.fullName,answers,submittedAt:Date.now(),autoSubmitted:auto};db.submissions.push(sub);saveDB();$("resultMessage").textContent=auto?"Time expired. Your answers entered on this device have been submitted.":"Your answers have been recorded in this browser's local demo storage.";show("resultView")
+}
+$("examAnswerForm").addEventListener("submit",e=>{e.preventDefault();if(confirm("Submit your examination now? You cannot edit it afterwards."))submitExam(false)});
+$("resultHome").addEventListener("click",()=>{currentExam=null;show("studentView");renderStudent("history")});
+// Add logo if the repository contains the expected filename. The text brand remains if not.
+const mark=$("brandMark");const logo=new Image();logo.src="sniper-logo.png";logo.onload=()=>{mark.innerHTML="";logo.alt="Sniper Exam Hub logo";mark.appendChild(logo)};
+})();
+</script>
 </body>
 </html>
